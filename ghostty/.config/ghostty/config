@@ -1,14 +1,14 @@
 # Ghostty — shared config. Per-machine tweaks (e.g. a different font-size on the
 # desktop monitor) go in ~/.config/ghostty/local.conf, which is not tracked by git.
 
-font-family = "UbuntuMono Nerd Font"
-font-size = 22
-theme = Aizen Dark
+font-family = "BlexMono Nerd Font"
+font-size = 18
+theme = Catppuccin Mocha
 #theme = Adwaita
 
-background-opacity = 0.85
+background-opacity = 0.90
 # blur works on macOS + KDE; ignored on GNOME
-background-blur = 20
+background-blur = 50
 
 window-padding-x = 10
 window-padding-y = 8
