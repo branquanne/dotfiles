@@ -1,0 +1,51 @@
+[user]
+	name = Bran Quanne
+	email = branmq@icloud.com
+
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+	autocrlf = input
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+	updateRefs = true
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[help]
+	autocorrect = prompt
+
+# Used when git-delta is installed (zsh sets GIT_PAGER=delta only if it exists)
+[delta]
+	navigate = true
+	line-numbers = true
+	syntax-theme = TwoDark
+
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch -vv
+	last = log -1 HEAD --stat
+	undo = reset --soft HEAD~1
+	amend = commit --amend --no-edit
+	lg = log --graph --pretty=format:'%C(yellow)%h%Creset %C(blue)%ad%Creset %s%C(auto)%d %C(dim)— %an%Creset' --date=short
+	unstage = restore --staged
+
+# Machine-specific overrides (work email, signing keys, credential helpers…)
+[include]
+	path = ~/.gitconfig.local

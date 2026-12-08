@@ -1,0 +1,11 @@
+# CachyOS / Arch — official repos:
+sudo pacman -S --needed stow zsh starship zsh-autosuggestions zsh-syntax-highlighting \
+  zsh-history-substring-search fzf zoxide mise uv neovim tree-sitter-cli tmux lazygit \
+  github-cli fd ripgrep jq fastfetch eza bat git-delta btop yazi dust tealdeer \
+  wl-clipboard ghostty ttf-jetbrains-mono-nerd unzip gcc make
+
+# AUR (paru ships with CachyOS):
+paru -S --needed sesh-bin superfile lazydocker-bin
+
+# make zsh your login shell
+chsh -s /usr/bin/zsh

@@ -1,0 +1,26 @@
+# Ghostty — shared config. Per-machine tweaks (e.g. a different font-size on the
+# desktop monitor) go in ~/.config/ghostty/local.conf, which is not tracked by git.
+
+font-family = "UbuntuMono Nerd Font"
+font-size = 22
+theme = Aizen Dark
+#theme = Adwaita
+
+background-opacity = 0.85
+# blur works on macOS + KDE; ignored on GNOME
+background-blur = 20
+
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+cursor-style = bar
+cursor-style-blink = false
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+confirm-close-surface = false
+shell-integration-features = cursor,sudo,title
+
+# macOS: make Option behave as Alt (needed for Alt-C in fzf, Alt-1..5 in tmux)
+macos-option-as-alt = true
+
+config-file = ?local.conf

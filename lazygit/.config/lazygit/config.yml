@@ -1,0 +1,10 @@
+# lazygit — zsh sets LG_CONFIG_FILE so macOS reads this too
+# (by default macOS would look in ~/Library/Application Support/lazygit).
+gui:
+  nerdFontsVersion: "3"
+  border: rounded
+  showRandomTip: false
+  showCommandLog: false
+os:
+  editPreset: nvim-remote   # `e` opens files in nvim (inside the running nvim if launched from it)
+promptToReturnFromSubprocess: false

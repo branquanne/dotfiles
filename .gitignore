@@ -1,0 +1,7 @@
+.DS_Store
+# machine-local files that may land inside stow-folded dirs
+*.local
+ghostty/.config/ghostty/local.conf
+lazygit/.config/lazygit/state.yml*
+nvim/.config/nvim/plugin/
+nvim/.config/nvim/spell/*.spl
