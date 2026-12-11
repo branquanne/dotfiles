@@ -1,12 +1,9 @@
 # Ghostty — shared config. Per-machine tweaks (e.g. a different font-size on the
 # desktop monitor) go in ~/.config/ghostty/local.conf, which is not tracked by git.
 
-font-family = "BlexMono Nerd Font"
+font-family = "JetBrainsMono Nerd Font"
 font-size = 18
-#theme = Catppuccin Mocha
 theme = Aizen Dark
-#theme = Adwaita
-
 window-padding-x = 10
 window-padding-y = 8
 window-padding-balance = true
@@ -16,6 +13,4 @@ mouse-hide-while-typing = true
 copy-on-select = clipboard
 confirm-close-surface = false
 shell-integration-features = cursor,sudo,title
-
 macos-titlebar-style = hidden
-config-file = ?local.conf
