@@ -3,13 +3,10 @@
 
 font-family = "BlexMono Nerd Font"
 font-size = 18
-theme = Catppuccin Mocha
-#theme = Aizen Dark
+#theme = Catppuccin Mocha
+theme = Aizen Dark
 #theme = Adwaita
 
-background-opacity = 0.90
-# blur works on macOS + KDE; ignored on GNOME
-background-blur = 50
 window-padding-x = 10
 window-padding-y = 8
 window-padding-balance = true
@@ -20,7 +17,5 @@ copy-on-select = clipboard
 confirm-close-surface = false
 shell-integration-features = cursor,sudo,title
 
-# macOS: make Option behave as Alt (needed for Alt-C in fzf, Alt-1..5 in tmux)
-#macos-option-as-alt = true
 macos-titlebar-style = hidden
 config-file = ?local.conf
