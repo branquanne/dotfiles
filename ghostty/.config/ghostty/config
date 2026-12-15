@@ -3,7 +3,7 @@
 
 font-family = "JetBrainsMono Nerd Font"
 font-size = 18
-theme = TokyoNight Moon
+theme = Catppuccin Mocha
 window-padding-x = 10
 window-padding-y = 8
 window-padding-balance = true
