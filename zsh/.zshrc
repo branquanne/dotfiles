@@ -1,29 +1,44 @@
 # ~/.zshrc — shared across macOS, CachyOS and Ubuntu.
-# Put machine-specific settings in ~/.zshrc.local (git doesn't track it).
+# Machine-specific settings go in ~/.zshrc.local (not tracked by git).
 
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME=""
+# --- Homebrew (macOS) --------------------------------------------------------
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Third-party plugins (zsh-autosuggestions, zsh-syntax-highlighting) are cloned into
-# $ZSH_CUSTOM/plugins by ~/dotfiles/install.sh.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting themes starship)
-(( $+commands[zoxide] )) && plugins+=(zoxide)   # skip on machines without zoxide
-plugins+=(history-substring-search sudo)
-(( $+commands[fzf] )) && plugins+=(fzf)
-plugins+=(colored-man-pages aliases)
-
-source "$ZSH/oh-my-zsh.sh"
-
-# --- User configuration ----------------------------------------------------
-
-if (( $+commands[nvim] )); then
-  export EDITOR=nvim
-else
-  export EDITOR=vim
-fi
-export VISUAL="$EDITOR"
-
+# --- Environment -------------------------------------------------------------
+typeset -U path
 [[ -d "$HOME/.local/bin" ]] && path=("$HOME/.local/bin" $path)
 
-# Per-machine overrides (not in the repo)
-[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+if (( $+commands[nvim] )); then export EDITOR=nvim; else export EDITOR=vim; fi
+export VISUAL="$EDITOR"
+
+# --- History -----------------------------------------------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_all_dups hist_ignore_space hist_reduce_blanks
+
+setopt autocd interactive_comments
+bindkey -e
+
+# --- Completion (built-in) ---------------------------------------------------
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+
+# --- Plugins -----------------------------------------------------------------
+# Installed by the package manager: brew, pacman or apt.
+_load() {
+  local dir
+  for dir in "$HOMEBREW_PREFIX/share" /usr/share/zsh/plugins /usr/share; do
+    [[ -f "$dir/$1/$1.zsh" ]] && { source "$dir/$1/$1.zsh"; return; }
+  done
+}
+_load zsh-autosuggestions
+_load zsh-syntax-highlighting   # must be sourced last
+unfunction _load
+
+# --- Prompt ------------------------------------------------------------------
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+# --- Per-machine overrides ---------------------------------------------------
+if [[ -f "$HOME/.zshrc.local" ]]; then source "$HOME/.zshrc.local"; fi

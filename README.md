@@ -15,9 +15,9 @@ Ghostty uses one config file on both macOS and Linux.
 
 ```sh
 # prerequisites
-#   macOS:   brew install stow git zsh
-#   CachyOS: sudo pacman -S stow git zsh neovim fzf zoxide
-#   Ubuntu:  sudo apt install stow git zsh fzf zoxide   (+ Neovim >= 0.11, see below)
+#   macOS:   brew install stow git zsh starship zsh-autosuggestions zsh-syntax-highlighting
+#   CachyOS: sudo pacman -S stow git zsh neovim starship zsh-autosuggestions zsh-syntax-highlighting
+#   Ubuntu:  sudo apt install stow git zsh zsh-autosuggestions zsh-syntax-highlighting  (+ starship via starship.rs)   (+ Neovim >= 0.11, see below)
 
 git clone git@github.com:<you>/dotfiles.git ~/dotfiles
 cd ~/dotfiles && ./install.sh
@@ -25,7 +25,7 @@ cd ~/dotfiles && ./install.sh
 
 `install.sh` does the following:
 - picks the packages for this machine (a headless Linux server gets only `zsh` and `nvim`)
-- installs Oh My Zsh and clones `zsh-autosuggestions` and `zsh-syntax-highlighting` if they're missing
+- warns if `starship`, `zsh-autosuggestions` or `zsh-syntax-highlighting` are missing (install them with your package manager)
 - moves any conflicting files to `~/.dotfiles-backup/<timestamp>/`
 - runs `stow --restow`
 

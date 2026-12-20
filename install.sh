@@ -15,15 +15,20 @@ OS="$(uname -s)"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m  %s\n' "$*"; }
-die()  { printf '\033[1;31mxx\033[0m  %s\n' "$*" >&2; exit 1; }
+die() {
+  printf '\033[1;31mxx\033[0m  %s\n' "$*" >&2; exit 1
+}
 
 install_hint() {
   case "$OS" in
-    Darwin) echo "brew install $1" ;;
-    Linux)
-      if   command -v pacman >/dev/null; then echo "sudo pacman -S $1"
-      elif command -v apt    >/dev/null; then echo "sudo apt install $1"
-      else echo "install '$1' with your package manager"; fi ;;
+  Darwin) echo "brew install $1" ;;
+  Linux)
+    if command -v pacman >/dev/null; then
+      echo "sudo pacman -S $1"
+    elif command -v apt >/dev/null; then
+      echo "sudo apt install $1"
+    else echo "install '$1' with your package manager"; fi
+    ;;
   esac
 }
 
@@ -33,19 +38,22 @@ done
 
 # --- Choose packages ---------------------------------------------------------
 UNINSTALL=0
-if [[ "${1:-}" == "--uninstall" ]]; then UNINSTALL=1; shift; fi
+if [[ "${1:-}" == "--uninstall" ]]; then
+  UNINSTALL=1; shift
+fi
 
 if [[ $# -gt 0 ]]; then
   PACKAGES=("$@")
 else
   PACKAGES=(zsh nvim)
   case "$OS" in
-    Darwin) PACKAGES+=(ghostty) ;;
-    Linux)
-      # Only desktops get the Ghostty config. A headless server doesn't need it.
-      if command -v ghostty >/dev/null || [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]]; then
-        PACKAGES+=(ghostty)
-      fi ;;
+  Darwin) PACKAGES+=(ghostty) ;;
+  Linux)
+    # Only desktops get the Ghostty config. A headless server doesn't need it.
+    if command -v ghostty >/dev/null || [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]]; then
+      PACKAGES+=(ghostty)
+    fi
+    ;;
   esac
 fi
 
@@ -53,34 +61,26 @@ for p in "${PACKAGES[@]}"; do
   [[ -d "$DOTFILES/$p" ]] || die "unknown package: $p"
 done
 
-if (( UNINSTALL )); then
+if ((UNINSTALL)); then
   info "Unstowing: ${PACKAGES[*]}"
   stow -d "$DOTFILES" -t "$HOME" -D "${PACKAGES[@]}"
   exit 0
 fi
 
-# --- Oh My Zsh + third-party plugins ----------------------------------------
+# --- zsh plugins (from the package manager) ---------------------------------
 if [[ " ${PACKAGES[*]} " == *" zsh "* ]]; then
-  if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
-    info "Installing Oh My Zsh"
-    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
-      "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-  fi
-  ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
-  for repo in zsh-users/zsh-autosuggestions zsh-users/zsh-syntax-highlighting; do
-    name="${repo#*/}"
-    if [[ ! -d "$ZSH_CUSTOM/plugins/$name" && ! -d "$HOME/.oh-my-zsh/plugins/$name" ]]; then
-      info "Cloning $name"
-      git clone --depth=1 "https://github.com/$repo" "$ZSH_CUSTOM/plugins/$name"
-    fi
-  done
-  for opt in zoxide fzf; do
-    command -v "$opt" >/dev/null || warn "optional: '$opt' not found (its omz plugin is skipped). $(install_hint "$opt")"
+  for pkg in starship zsh-autosuggestions zsh-syntax-highlighting; do
+    found=0
+    for dir in /opt/homebrew/share /usr/local/share /usr/share/zsh/plugins /usr/share; do
+      [[ -f "$dir/$pkg/$pkg.zsh" ]] && found=1
+    done
+    [[ $pkg == starship ]] && command -v starship >/dev/null && found=1
+    ((found)) || warn "missing: '$pkg'. Run: $(install_hint "$pkg")"
   done
 fi
 
 # --- Back up anything that would block stow ---------------------------------
-backup() {  # $1 = path relative to $HOME
+backup() { # $1 = path relative to $HOME
   local target="$HOME/$1"
   mkdir -p "$BACKUP/$(dirname "$1")"
   mv "$target" "$BACKUP/$1"

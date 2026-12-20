@@ -6,10 +6,9 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 16
 
-# Slight transparency, so NvChad's `transparency = true` shows through.
-background-opacity = 0.92
-background-blur = 30
+theme = Aizen Dark
 
+# Slight transparency, so NvChad's `transparency = true` shows through.
 window-padding-x = 10
 window-padding-y = 8
 window-padding-balance = true
@@ -28,13 +27,7 @@ scrollback-limit = 25000000
 shell-integration = detect
 shell-integration-features = ssh-env,ssh-terminfo
 
-#custom-shader = ghostty-shaders/just-snow.glsl
-#custom-shader = ghostty-shaders/cursor-lightning.glsl
-#custom-shader = ghostty-shaders/smear_cursor_blocks.glsl
-#custom-shader = ghostty-shaders/spotlight.glsl
-#custom-shader = ghostty-shaders/sparks-from-fire.glsl
-#custom-shader = ghostty-shaders/sin-interference.glsl
-#custom-shader = cursor-shaders/ghostty/cursor_sweep.glsl
+
 custom-shader = cursor-shaders/ghostty/cursor_tail.glsl
 custom-shader = cursor-shaders/ghostty/sonic_boom_cursor.glsl
 
