@@ -1,0 +1,15 @@
+# Ghostty — macOS-only settings (loaded from config.ghostty)
+
+# Points render smaller on Retina than on typical Linux setups.
+font-size = 14
+
+# Left Option acts as Alt/Meta (Alt keybinds in nvim and zsh work).
+# Right Option still types special characters (e.g. Option+3 for #).
+macos-option-as-alt = left
+
+macos-titlebar-style = tabs
+window-save-state = always
+
+# A drop-down "quake" terminal on Cmd+`. It needs Accessibility permission
+# for Ghostty (System Settings → Privacy & Security → Accessibility).
+# keybind = global:cmd+grave_accent=toggle_quick_terminal

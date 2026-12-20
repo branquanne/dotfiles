@@ -1,0 +1,17 @@
+# Ghostty — Linux-only settings (loaded from config.ghostty)
+
+font-size = 12
+
+# Colours the GTK title/tab bar to match the terminal theme.
+window-theme = ghostty
+
+# Linux defaults to copying a selection to the PRIMARY selection (middle-click
+# paste). Use "clipboard" to also copy it to the regular clipboard, or false to disable.
+# copy-on-select = clipboard
+
+# Background blur is supported on KDE Plasma (CachyOS's default desktop).
+# Other compositors ignore it.
+
+# A drop-down terminal. On Wayland this needs a compositor that supports
+# the layer-shell protocol (KDE and Hyprland do; GNOME doesn't).
+# keybind = global:ctrl+grave_accent=toggle_quick_terminal
