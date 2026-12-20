@@ -23,25 +23,42 @@ return {
         day_filter = "pro",
         night_filter = "spectrum",
       },
-      inc_search = "background", -- underline | background
+      inc_search = "underline", -- underline | background
       background_clear = {
+        "blink",
         "toggleterm",
         "telescope",
         "renamer",
         "notify",
+        "bufferline",
+        "neo-tree",
       },
       plugins = {
         bufferline = {
-          underline_selected = true,
-          underline_visible = true,
-          underline_fill = true,
+          -- underline_selected = true,
+          -- underline_visible = true,
+          -- underline_fill = true,
           bold = true,
         },
         indent_blankline = {
-          context_highlight = "pro", -- default | pro
+          context_highlight = "default", -- default | pro
           context_start_underline = false,
         },
       },
+      override = function(c)
+        return {
+          -- popup background + border
+          BlinkCmpMenu = { bg = "#101014" },
+          BlinkCmpMenuBorder = { fg = "#5b595c", bg = "none" },
+          -- the highlighted row (the lighter grey bar)
+          BlinkCmpMenuSelection = { bg = "#2a2a33" },
+          -- fallback groups in case blink inherits from these
+          Pmenu = { bg = "#101014" },
+          PmenuSel = { bg = "#2a2a33" },
+          NormalFloat = { bg = "#101014" },
+          FloatBorder = { fg = "#5b595c", bg = "none" },
+        }
+      end,
     })
     vim.cmd.colorscheme("monokai-pro")
   end,
