@@ -1,28 +1,19 @@
 # Ghostty — shared config (macOS + Linux)
-# Docs: https://ghostty.org/docs/config   |   `ghostty +show-config --default --docs`
-# Platform-specific settings live in platform.ghostty (from the ghostty-macos or
-# ghostty-linux stow package) and are loaded at the bottom of this file.
-
-# --- Appearance ------------------------------------------------------------
-# Matches NvChad's onedark theme. List themes with `ghostty +list-themes`.
-theme = Atom One Dark
 
 # Font: Ghostty ships JetBrains Mono + Nerd Font symbols built in, so leaving
 # font-family unset works on every machine with nothing installed.
 # Uncomment to pick a different font (it must be installed on that machine):
-# font-family = JetBrainsMono Nerd Font
+font-family = JetBrainsMono Nerd Font
+font-size = 15
 
 # Slight transparency, so NvChad's `transparency = true` shows through.
 background-opacity = 0.92
-background-blur = 20
+background-blur = 30
 
 window-padding-x = 10
 window-padding-y = 8
 window-padding-balance = true
-unfocused-split-opacity = 0.85
 
-cursor-style = block
-cursor-style-blink = false
 
 # --- Behaviour -------------------------------------------------------------
 mouse-hide-while-typing = true
@@ -35,6 +26,3 @@ scrollback-limit = 25000000
 shell-integration = detect
 shell-integration-features = ssh-env,ssh-terminfo
 
-# --- Platform overrides (must stay last) -----------------------------------
-# The leading "?" means it's fine if the file doesn't exist.
-config-file = ?platform.ghostty

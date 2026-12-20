@@ -40,11 +40,11 @@ if [[ $# -gt 0 ]]; then
 else
   PACKAGES=(zsh nvim)
   case "$OS" in
-    Darwin) PACKAGES+=(ghostty ghostty-macos) ;;
+    Darwin) PACKAGES+=(ghostty) ;;
     Linux)
       # Only desktops get the Ghostty config. A headless server doesn't need it.
       if command -v ghostty >/dev/null || [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]]; then
-        PACKAGES+=(ghostty ghostty-linux)
+        PACKAGES+=(ghostty)
       fi ;;
   esac
 fi

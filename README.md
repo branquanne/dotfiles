@@ -7,12 +7,9 @@ package whose contents mirror `$HOME`.
 |-----------------|-----------------------------------------------|----------------|
 | `zsh`           | `~/.zshrc`, `~/.zshenv`                       | everywhere     |
 | `nvim`          | `~/.config/nvim` (NvChad)                     | everywhere     |
-| `ghostty`       | `~/.config/ghostty/config.ghostty` (shared)   | desktops       |
-| `ghostty-macos` | `~/.config/ghostty/platform.ghostty`          | macOS          |
-| `ghostty-linux` | `~/.config/ghostty/platform.ghostty`          | Linux desktops |
+| `ghostty`       | `~/.config/ghostty/config`                    | desktops       |
 
-The shared Ghostty config ends with `config-file = ?platform.ghostty`. Each machine
-stows only the platform file it needs, so the config has no OS checks.
+Ghostty uses one config file on both macOS and Linux.
 
 ## Setup on a new machine
 
