@@ -1,16 +1,7 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 16
 
-theme = TokyoNight Moon
-
-background-opacity = 0.85
-background-blur = 50
-background-opacity-cells = false
-
-window-padding-x = 10
-window-padding-y = 8
-window-padding-balance = true
-
+theme = Aizen Dark
 cursor-style = bar
 
 
