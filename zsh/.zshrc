@@ -2,11 +2,11 @@
 # Put machine-specific settings in ~/.zshrc.local (git doesn't track it).
 
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="robbyrussell"
+ZSH_THEME=""
 
 # Third-party plugins (zsh-autosuggestions, zsh-syntax-highlighting) are cloned into
 # $ZSH_CUSTOM/plugins by ~/dotfiles/install.sh.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting themes starship)
 (( $+commands[zoxide] )) && plugins+=(zoxide)   # skip on machines without zoxide
 plugins+=(history-substring-search sudo)
 (( $+commands[fzf] )) && plugins+=(fzf)
