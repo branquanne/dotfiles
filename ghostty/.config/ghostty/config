@@ -2,7 +2,7 @@ font-family = Hack Nerd Font
 font-size = 20
 
 
-theme = Catppuccin Macchiato
+theme = Catppuccin Mocha
 cursor-style = bar
 scrollback-limit = 25000000
 
