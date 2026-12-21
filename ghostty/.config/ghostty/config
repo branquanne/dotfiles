@@ -2,14 +2,10 @@ font-family = Hack Nerd Font
 font-size = 20
 font-thicken
 
-theme = Monokai Pro Spectrum
-#background = 11100F
-foreground = cccccc
+theme = Catppuccin Macchiato
 cursor-style = bar
 
 
-mouse-hide-while-typing = true
-window-inherit-working-directory = true
 scrollback-limit = 25000000
 
 shell-integration = detect
@@ -17,6 +13,7 @@ shell-integration-features = ssh-env,ssh-terminfo
 
 
 custom-shader = cursor-shaders/ghostty/cursor_tail.glsl
-custom-shader = cursor-shaders/ghostty/sonic_boom_cursor.glsl
+custom-shader = cursor-shaders/ghostty/ripple_cursor.glsl
+#custom-shader = cursor-shaders/ghostty/ripple_rectangle_cursor.glsl
 
 custom-shader-animation = true
