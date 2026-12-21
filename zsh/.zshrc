@@ -4,10 +4,12 @@ HISTSIZE=50000
 SAVEHIST=50000
 
 # --- Aliases -----------------------------------------------------------------
+
 # ls
-alias lsa='ls -a'
-alias ll='ls -lh'
-alias la='ls -lha'
+alias ls='eza --icons --group-directories-first'
+alias lsa='eza -a --icons --group-directories-first'
+alias ll='eza -la --git --icons --group-directories-first'
+alias lt='eza -T -L 3 --icons --git-ignore'
 
 # navigation
 alias ..='cd ..'
