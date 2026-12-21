@@ -19,6 +19,9 @@ M.base46 = {
   hl_override = {
     Comment = { italic = true },
     ["@comment"] = { italic = true },
+
+    ---### Commented block makes background darker, uncomment for black background ###---
+    ---
     -- TbFill = { bg = bg },
     -- TblineFill = { bg = bg },
     -- TbBufOff = { bg = bg },
