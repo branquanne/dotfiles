@@ -62,6 +62,7 @@ alias python='python3'
 # mkdir + cd in one go
 mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
 
+source <(fzf --zsh)
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 eval "$(zoxide init zsh)"
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
